@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f7fb" />
+  <title>টুইটার টাস্ক পেজ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --card: #fff;
+      --surface: #f8fafc;
+      --text: #17212b;
+      --muted: #4c5b68;
+      --primary: #0878c9;
+      --primary-hover: #0664aa;
+      --success: #087b56;
+      --border: #d4dee7;
+      --focus: #8a4fff;
+      --error: #b42318;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+        "Noto Sans Bengali", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background:
+        radial-gradient(ellipse at top, #e5f3ff 0, transparent 55%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 36px rgb(23 33 43 / 8%);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .progress-wrap {
+      height: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #e5ebf0;
+      border-radius: 999px;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      background: var(--success);
+      border-radius: inherit;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .card {
+      margin-bottom: 14px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .card.done {
+      background: #f0faf6;
+      border-color: var(--success);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    input[type="url"] {
+      width: 100%;
+      min-height: 46px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid #9aaab7;
+      border-radius: 9px;
+      font-size: 1rem;
+    }
+
+    input[aria-invalid="true"] {
+      border-color: var(--error);
+    }
+
+    .error {
+      margin: -2px 0 10px;
+      color: var(--error);
+      font-size: 0.875rem;
+    }
+
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      color: #fff;
+      background: var(--primary);
+      border: 0;
+      border-radius: 999px;
+      font-size: 0.9375rem;
+      font-weight: 650;
+      line-height: 1.4;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: #e9eef2;
+    }
+
+    .btn-secondary:hover {
+      background: #dce5eb;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .status {
+      margin: 10px 0 0;
+      color: var(--success);
+      font-size: 0.875rem;
+      font-weight: 650;
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 12px;
+      }
+
+      .container {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" aria-labelledby="pageTitle">
+    <h1 id="pageTitle">টুইটার টাস্ক সম্পন্ন করুন</h1>
+    <p class="subtitle">
+      ধাপগুলো অনুসরণ করে আপনার পোস্টের লিংক জমা দিন, তারপর নির্দিষ্ট পোস্টে
+      লাইক ও রিপোস্ট করুন।
+    </p>
+
+    <div
+      class="progress-wrap"
+      id="progressRole"
+      role="progressbar"
+      aria-label="টাস্ক সম্পন্নের অগ্রগতি"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <p class="progress-text" id="progressText" aria-live="polite">
+      সম্পন্ন হয়েছে: 0 / 3 টি টাস্ক
+    </p>
+
+    <section class="card" id="task1" aria-labelledby="task1Title">
+      <h2 id="task1Title">ধাপ ১: আপনার পোস্ট লিংক দিন</h2>
+      <p id="postUrlHelp">X (Twitter) পোস্টের সম্পূর্ণ লিংক পেস্ট করুন।</p>
+      <form id="postLinkForm" novalidate>
+        <label for="postUrl">পোস্ট লিংক</label>
+        <input
+          type="url"
+          id="postUrl"
+          name="postUrl"
+          placeholder="https://x.com/username/status/..."
+          autocomplete="url"
+          inputmode="url"
+          aria-describedby="postUrlHelp postUrlError"
+          required
+        />
+        <p class="error" id="postUrlError" role="alert" hidden></p>
+        <button class="btn" type="submit">লিংক সেভ করুন</button>
+      </form>
+      <p class="status" id="task1Status" role="status" hidden>
+        ✓ লিংক সেভ হয়েছে
+      </p>
+    </section>
+
+    <section class="card" id="task2" aria-labelledby="task2Title">
+      <h2 id="task2Title">ধাপ ২: নির্দিষ্ট পোস্টে লাইক দিন</h2>
+      <p>পোস্টটি খুলে লাইক দিন, তারপর ফিরে এসে কাজটি নিশ্চিত করুন।</p>
+      <div class="row">
+        <a
+          class="btn"
+          href="https://x.com/intent/like?tweet_id=TWEET_ID"
+          target="_blank"
+          rel="noopener noreferrer"
+        >লাইক করুন</a>
+        <button
+          class="btn btn-secondary"
+          type="button"
+          data-task="2"
+          aria-pressed="false"
+        >সম্পন্ন</button>
+      </div>
+      <p class="status" id="task2Status" role="status" hidden>
+        ✓ লাইক টাস্ক সম্পন্ন
+      </p>
+    </section>
+
+    <section class="card" id="task3" aria-labelledby="task3Title">
+      <h2 id="task3Title">ধাপ ৩: নির্দিষ্ট পোস্টটি রিপোস্ট করুন</h2>
+      <p>পোস্টটি রিপোস্ট করুন, তারপর ফিরে এসে কাজটি নিশ্চিত করুন।</p>
+      <div class="row">
+        <a
+          class="btn"
+          href="https://x.com/intent/retweet?tweet_id=TWEET_ID"
+          target="_blank"
+          rel="noopener noreferrer"
+        >রিপোস্ট করুন</a>
+        <button
+          class="btn btn-secondary"
+          type="button"
+          data-task="3"
+          aria-pressed="false"
+        >সম্পন্ন</button>
+      </div>
+      <p class="status" id="task3Status" role="status" hidden>
+        ✓ রিপোস্ট টাস্ক সম্পন্ন
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const done = { 1: false, 2: false, 3: false };
+
+    function updateProgress() {
+      const count = Object.values(done).filter(Boolean).length;
+      const percent = Math.round((count / 3) * 100);
+
+      document.getElementById("progressBar").style.width = `${percent}%`;
+      document
+        .getElementById("progressRole")
+        .setAttribute("aria-valuenow", String(percent));
+      document.getElementById("progressText").textContent =
+        `সম্পন্ন হয়েছে: ${count} / 3 টি টাস্ক`;
+    }
+
+    function setTaskDone(number, isDone) {
+      done[number] = isDone;
+      document
+        .getElementById(`task${number}`)
+        .classList.toggle("done", isDone);
+      document.getElementById(`task${number}Status`).hidden = !isDone;
+
+      const button = document.querySelector(`[data-task="${number}"]`);
+      if (button) {
+        button.setAttribute("aria-pressed", String(isDone));
+      }
+
+      updateProgress();
+    }
+
+    document
+      .getElementById("postLinkForm")
+      .addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const input = document.getElementById("postUrl");
+        const error = document.getElementById("postUrlError");
+        const value = input.value.trim();
+        let valid = false;
+
+        try {
+          const url = new URL(value);
+          const host = url.hostname.toLowerCase();
+          const isXHost =
+            host === "x.com" ||
+            host.endsWith(".x.com") ||
+            host === "twitter.com" ||
+            host.endsWith(".twitter.com");
+
+          valid = url.protocol === "https:" && isXHost;
+        } catch {
+          valid = false;
+        }
+
+        if (!valid) {
+          input.setAttribute("aria-invalid", "true");
+          error.textContent =
+            "অনুগ্রহ করে x.com বা twitter.com-এর একটি সম্পূর্ণ HTTPS লিংক দিন।";
+          error.hidden = false;
+          input.focus();
+          return;
+        }
+
+        input.removeAttribute("aria-invalid");
+        error.hidden = true;
+        setTaskDone(1, true);
+      });
+
+    document.querySelectorAll("[data-task]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const number = Number(button.dataset.task);
+        setTaskDone(number, !done[number]);
+      });
+    });
+  </script>
+</body>
+</html>
